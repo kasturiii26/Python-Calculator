@@ -1,0 +1,89 @@
+
+def add_numbers(first_number, second_number):
+    """Return the sum of two numbers."""
+    return first_number + second_number
+
+
+def subtract_numbers(first_number, second_number):
+    """Return the difference between two numbers."""
+    return first_number - second_number
+
+
+def multiply_numbers(first_number, second_number):
+    """Return the product of two numbers."""
+    return first_number * second_number
+
+
+def divide_numbers(first_number, second_number):
+    """Return the quotient of two numbers."""
+    if second_number == 0:
+        raise ValueError("Division by zero is not allowed.")
+    return first_number / second_number
+
+
+def get_number(prompt):
+    """Keep asking until the user enters a valid number."""
+    while True:
+        try:
+            return float(input(prompt))
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
+
+
+def get_operation():
+    """Keep asking until the user selects a valid operation."""
+    operations = {
+        "1": ("Addition", add_numbers),
+        "2": ("Subtraction", subtract_numbers),
+        "3": ("Multiplication", multiply_numbers),
+        "4": ("Division", divide_numbers),
+    }
+
+    while True:
+        choice = input("Choose an operation (1-4): ").strip()
+
+        if choice in operations:
+            return operations[choice]
+
+        print("Invalid choice. Please select 1, 2, 3, or 4.")
+
+
+def main():
+    """Collect inputs, perform the selected calculation, and display it."""
+    # Display a concise usage guide at program startup.
+    print("=" * 45)
+    print("        BEGINNER-FRIENDLY CALCULATOR")
+    print("=" * 45)
+    print("Usage Guide:")
+    print("1. Enter two numbers (integers or decimals).")
+    print("2. Select an operation:")
+    print("   1 - Addition")
+    print("   2 - Subtraction")
+    print("   3 - Multiplication")
+    print("   4 - Division")
+    print("=" * 45)
+
+    # Collect and validate the two numbers.
+    first_number = get_number("Enter the first number: ")
+    second_number = get_number("Enter the second number: ")
+
+    # Ask the user to select an arithmetic operation.
+    operation_name, operation_function = get_operation()
+
+    # Perform the calculation and handle division-by-zero safely.
+    try:
+        result = operation_function(first_number, second_number)
+    except ValueError as error:
+        print(f"Error: {error}")
+        return
+
+    # Display the final result.
+    print("\nCalculation Result")
+    print("-" * 25)
+    print(f"Operation: {operation_name}")
+    print(f"Result: {result:g}")
+
+
+# Start the calculator when this file is executed directly.
+if __name__ == "__main__":
+    main()  
